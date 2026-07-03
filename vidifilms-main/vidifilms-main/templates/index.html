@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+    
+    <div class="flex flex-col gap-4">
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl shadow-md">
+            <h3 class="text-sm font-black text-amber-500 tracking-wider mb-3">🤝 AFINIDADES VISUAIS</h3>
+            
+            {% if not recomendados %}
+                <p class="text-xs text-slate-500 text-center py-4">Adicione filmes favoritados para calcularmos afinidades com outros usuários.</p>
+            {% else %}
+                <div class="flex flex-col gap-4">
+                    {% for recomendado in recomendados %}
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col gap-2">
+                        <div class="flex items-center gap-3">
+                            {% if recomendado.foto %}
+                                <img src="{{ url_for('static', filename='uploads/perfis/' + recomendado.foto) }}" class="w-10 h-10 rounded-full object-cover border border-amber-500">
+                            {% else %}
+                                <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-sm">👤</div>
+                            {% endif %}
+                            <div>
+                                <h4 class="text-xs font-bold text-white">{{ recomendado.nome }}</h4>
+                                <p class="text-[10px] text-slate-500">@{{ recomendado.username }} (Pontos: {{ recomendado.afinidade_score }})</p>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-400">Gêneros comuns: <span class="text-amber-400 font-medium">{{ recomendado.generos_comum | join(', ') }}</span></p>
+                        
+                        <div class="mt-2 border-t border-slate-900 pt-2">
+                            <div class="chat-box h-32 bg-slate-900 rounded border border-slate-800 p-2 overflow-y-auto flex flex-col gap-1" 
+                                 data-destinatario="{{ recomendado.username }}" 
+                                 data-usuario-atual="{{ session['username'] }}">
+                                </div>
+                            <div class="flex gap-1 mt-1.5">
+                                <input type="text" class="input-txt-chat flex-1 bg-slate-900 border border-slate-700 rounded p-1 text-[11px] focus:outline-none text-white" placeholder="Mensagem para {{ recomendado.nome.split()[0] }}...">
+                                <button class="btn-enviar-chat bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] px-2 rounded font-bold cursor-pointer">Enviar</button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if es_admin %}
+        <div class="bg-slate-900 border border-indigo-900/40 p-4 rounded-xl shadow-md">
+            <h3 class="text-xs font-black text-indigo-400 tracking-wider mb-3">🛠️ PAINEL DO ADMINISTRADOR</h3>
+            <form action="/admin/adicionar_catalogo" method="POST" enctype="multipart/form-data" class="flex flex-col gap-2 text-xs">
+                <input type="text" name="titulo" placeholder="Nome do Filme Público" required class="bg-slate-950 border border-slate-800 p-2 rounded text-white">
+                <input type="text" name="genero" placeholder="Gênero" required class="bg-slate-950 border border-slate-800 p-2 rounded text-white">
+                <input type="text" name="diretor" placeholder="Diretor" required class="bg-slate-950 border border-slate-800 p-2 rounded text-white">
+                <input type="url" name="trailer" placeholder="Link Completo do YouTube (Trailer)" required class="bg-slate-950 border border-slate-800 p-2 rounded text-white">
+                <div>
+                    <label class="block text-[10px] text-slate-500 mb-1">Capa do Filme:</label>
+                    <input type="file" name="imagem" accept="image/*" class="w-full text-[10px] text-slate-400 file:bg-slate-800 file:text-white file:p-1 file:rounded">
+                </div>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white p-2 rounded font-bold mt-1 cursor-pointer">Publicar Filme no Catálogo</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="lg:col-span-3 flex flex-col gap-6">
+        
+        <div>
+            <h3 class="text-md font-bold text-white mb-3 flex items-center gap-2">🍿 Lançamentos e Trailers Oficiais</h3>
+            {% if not catalogo %}
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs text-slate-500 text-center">Nenhum trailer foi postado pelo administrador ainda.</div>
+            {% else %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% for item in catalogo %}
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col gap-3 shadow shadow-black">
+                        <div class="flex gap-3">
+                            <div class="w-16 h-24 bg-slate-950 rounded overflow-hidden flex-shrink-0 border border-slate-800">
+                                {% if item.imagem %}
+                                    <img src="{{ url_for('static', filename='uploads/capas/' + item.imagem) }}" class="w-full h-full object-cover">
+                                {% else %}
+                                    <div class="text-center pt-6 text-xl">🎬</div>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">{{ item.titulo }}</h4>
+                                <p class="text-xs text-slate-400">{{ item.genero }}</p>
+                                <p class="text-[11px] text-slate-500 mt-1">Diretor: {{ item.diretor }}</p>
+                            </div>
+                        </div>
+                        {% if item.trailer %}
+                        <div class="w-full aspect-video rounded-lg overflow-hidden border border-slate-950 shadow-inner">
+                            <iframe class="w-full h-full" src="{{ item.trailer }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <hr class="border-slate-800">
+
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl shadow-md">
+            <h3 class="text-sm font-bold text-amber-400 mb-3 flex items-center gap-1.5">➕ Adicionar Filme à Minha Estante</h3>
+            <form action="/adicionar" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <input type="text" name="titulo" placeholder="Título do Filme" required class="bg-slate-950 border border-slate-700 p-2 rounded text-white focus:outline-none focus:border-amber-500">
+                <input type="text" name="genero" placeholder="Gênero (Ex: Terror, Drama)" required class="bg-slate-950 border border-slate-700 p-2 rounded text-white focus:outline-none focus:border-amber-500">
+                <input type="text" name="diretor" placeholder="Diretor do Filme" required class="bg-slate-950 border border-slate-700 p-2 rounded text-white focus:outline-none focus:border-amber-500">
+                
+                <div class="md:col-span-3 flex flex-col md:flex-row items-center justify-between gap-3 border-t border-slate-800 pt-2 mt-1">
+                    <div class="w-full">
+                        <label class="block text-[10px] text-slate-500 mb-1">Capa do Filme (Opcional):</label>
+                        <input type="file" name="imagem" accept="image/*" class="w-full text-[10px] text-slate-400 file:bg-slate-800 file:text-white file:p-1 file:rounded cursor-pointer">
+                    </div>
+                    <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-5 py-2 rounded shadow hover:bg-amber-600 transition w-full md:w-auto cursor-pointer self-end">Adicionar Filme</button>
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-md font-bold text-white">📚 Sua Estante Particular</h3>
+                <form action="/" method="GET" class="flex gap-1">
+                    <input type="text" name="busca" placeholder="Filtrar por título..." class="bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white focus:outline-none">
+                    <button type="submit" class="bg-slate-800 text-xs px-2 rounded text-white cursor-pointer">Buscar</button>
+                </form>
+            </div>
+            
+            <div class="flex flex-col gap-3">
+                {% if not filmes %}
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 text-xs text-slate-500 text-center">Sua estante está vazia. Adicione um filme acima para começar!</div>
+                {% else %}
+                    {% for idx, filme in filmes %}
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col md:flex-row gap-4 items-start md:items-center shadow-md">
+                        <div class="w-16 h-24 bg-slate-950 rounded overflow-hidden flex-shrink-0 border border-slate-800 flex items-center justify-center">
+                            {% if filme.imagem %}
+                                <img src="{{ url_for('static', filename='uploads/capas/' + filme.imagem) }}" class="w-full h-full object-cover">
+                            {% else %}
+                                <span class="text-slate-600 text-xl">🎬</span>
+                            {% endif %}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-sm font-bold text-white">{{ filme.titulo }}</h4>
+                                <span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-950 text-slate-400 font-medium">{{ filme.genero }}</span>
+                                {% if filme.favorito %}<span class="text-xs">❤️</span>{% endif %}
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">Diretor: {{ filme.diretor }}</p>
+                            {% if filme.review %}
+                                <p class="text-xs text-slate-400 italic mt-2 bg-slate-950 p-2 rounded border-l border-amber-500">"{{ filme.review }}"</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row gap-2 items-center w-full md:w-auto">
+                            <form action="/atualizar/{{ idx }}" method="POST" class="bg-slate-950 p-2 rounded border border-slate-800 flex gap-2 items-center text-xs w-full md:w-auto">
+                                <input type="number" name="nota" min="1" max="5" placeholder="Nota" value="{{ filme.nota if filme.nota else '' }}" class="w-12 bg-slate-900 border border-slate-700 rounded p-1 text-center text-white">
+                                <input type="text" name="review" placeholder="Review rápida..." value="{{ filme.review if filme.review else '' }}" class="bg-slate-900 border border-slate-700 rounded p-1 text-white text-xs">
+                                <label class="text-[10px] text-slate-400 flex items-center gap-0.5 cursor-pointer">
+                                    <input type="checkbox" name="favorito" value="1" {% if filme.favorito %}checked{% endif %}> ❤️
+                                </label>
+                                <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-2 py-1 rounded text-[10px] cursor-pointer">Salvar</button>
+                            </form>
+
+                            <form action="/deletar/{{ idx }}" method="POST" onsubmit="return confirm('Tem certeza que deseja apagar este filme da sua biblioteca?');" class="w-full md:w-auto">
+                                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-2 rounded text-[10px] w-full md:w-auto cursor-pointer block text-center transition">
+                                    🗑... Excluir
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const chatBoxes = document.querySelectorAll(".chat-box");
+    
+    chatBoxes.forEach(chatBox => {
+        const destinatario = chatBox.getAttribute("data-destinatario");
+        const usuarioAtual = chatBox.getAttribute("data-usuario-atual");
+        const containerPai = chatBox.parentElement;
+        const btnEnviar = containerPai.querySelector(".btn-enviar-chat");
+        const inputTxt = containerPai.querySelector(".input-txt-chat");
+
+        function carregarMensagens() {
+            fetch(`/chat/carregar/${destinatario}`)
+                .then(res => res.json())
+                .then(data => {
+                    chatBox.innerHTML = "";
+                    data.forEach(msg => {
+                        const div = document.createElement("div");
+                        if (msg.remetente === usuarioAtual) {
+                            div.className = "bg-indigo-950/50 text-indigo-200 text-[10px] p-1.5 rounded-lg self-end max-w-[85%] border border-indigo-900/40 shadow-sm mb-1";
+                            div.innerHTML = `<p>${msg.texto}</p><span class="block text-[7px] text-indigo-400/70 text-right mt-0.5">${msg.timestamp}</span>`;
+                        } else {
+                            div.className = "bg-slate-950 text-slate-300 text-[10px] p-1.5 rounded-lg self-start max-w-[85%] border border-slate-800 shadow-sm mb-1";
+                            div.innerHTML = `<p>${msg.texto}</p><span class="block text-[7px] text-slate-500 mt-0.5">${msg.timestamp}</span>`;
+                        }
+                        chatBox.appendChild(div);
+                    });
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                });
+        }
+
+        btnEnviar.addEventListener("click", function() {
+            const texto = inputTxt.value.trim();
+            if (!texto) return;
+
+            fetch("/chat/enviar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ destinatario: destinatario, texto: texto })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "sucesso") {
+                    inputTxt.value = "";
+                    carregarMensagens();
+                }
+            });
+        });
+
+        inputTxt.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                btnEnviar.click();
+            }
+        });
+
+        carregarMensagens();
+        setInterval(carregarMensagens, 4000); 
+    });
+});
+</script>
+{% endblock %}

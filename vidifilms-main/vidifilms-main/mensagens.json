@@ -1,0 +1,26 @@
+[
+    {
+        "remetente": "gaby",
+        "destinatario": "mika",
+        "texto": "Oii",
+        "timestamp": "11:00"
+    },
+    {
+        "remetente": "gaby",
+        "destinatario": "mika",
+        "texto": "Oii",
+        "timestamp": "11:00"
+    },
+    {
+        "remetente": "mika",
+        "destinatario": "gaby",
+        "texto": "oii",
+        "timestamp": "11:01"
+    },
+    {
+        "remetente": "pepegoxtoso",
+        "destinatario": "mika",
+        "texto": "OI",
+        "timestamp": "11:04"
+    }
+]

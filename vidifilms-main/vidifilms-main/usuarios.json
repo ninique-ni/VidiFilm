@@ -1,0 +1,82 @@
+{
+    "mika": {
+        "senha": "051009Mo",
+        "nome_completo": "Monique Nicole Alkimin",
+        "email": "moniquetenicole2020@gmail.com",
+        "genero": "Masculino",
+        "data_nascimento": "2009-10-05",
+        "foto_perfil": "perfil_mika.jpg",
+        "verificado": true,
+        "codigo_verificacao": null,
+        "filmes": [
+            {
+                "titulo": "10 Coisas que Eu Odeio em Você",
+                "genero": "Comédia e Drama",
+                "diretor": "Gil Junger",
+                "status": "Já Vi",
+                "nota": 5.0,
+                "favorito": true,
+                "review": "muito bom",
+                "imagem": "mika_10_coisas_que_eu_odeio_em_voce.jpg",
+                "trailer": null
+            }
+        ]
+    },
+    "gaby": {
+        "senha": "Gaby2711.",
+        "nome_completo": "Gabriella Máximo",
+        "email": "gabymaximo046@gmail.com",
+        "genero": "Feminino",
+        "data_nascimento": "2009-09-15",
+        "foto_perfil": "perfil_gaby.jpg",
+        "verificado": true,
+        "codigo_verificacao": null,
+        "filmes": [
+            {
+                "titulo": "10 Coisas que Eu Odeio em Você",
+                "genero": "Comédia e Drama",
+                "diretor": "Gil Junger",
+                "status": "Já Vi",
+                "nota": 5.0,
+                "favorito": true,
+                "review": "muito bom",
+                "imagem": "gaby_10_coisas_que_eu_odeio_em_voce.jpg",
+                "trailer": null
+            }
+        ]
+    },
+    "pepegoxtoso": {
+        "senha": "12345678",
+        "nome_completo": "Pedro Sóssio",
+        "email": "pedrosossio2@gmail.com",
+        "genero": "Masculino",
+        "data_nascimento": "2009-12-13",
+        "foto_perfil": null,
+        "verificado": true,
+        "codigo_verificacao": null,
+        "filmes": [
+            {
+                "titulo": "10 Coisas que Eu Odeio em Você",
+                "genero": "Comédia e Drama",
+                "diretor": "Gil Junger",
+                "status": "Quero Ver",
+                "nota": null,
+                "favorito": false,
+                "review": "",
+                "imagem": "pepegoxtoso_10_coisas_que_eu_odeio_em_voce.jpg",
+                "trailer": null
+            }
+        ]
+    },
+    "admin": {
+        "senha": "051009M",
+        "nome_completo": "Monique Nicole Alkimin",
+        "email": "moniquetenicole2020@gmail.com",
+        "genero": "Feminino",
+        "data_nascimento": "2009-10-05",
+        "foto_perfil": "perfil_admin.jpg",
+        "verificado": true,
+        "codigo_verificacao": null,
+        "filmes": []
+    }
+}

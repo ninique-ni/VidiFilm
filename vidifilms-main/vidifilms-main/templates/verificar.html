@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-sm mx-auto mt-20 bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-2xl text-center">
+    <h2 class="text-xl font-bold text-amber-400 mb-2">Verificação de Segurança</h2>
+    <p class="text-xs text-slate-400 mb-4">Enviamos um código numérico de 6 dígitos para o seu e-mail cadastrado.</p>
+    <form method="POST" class="flex flex-col gap-4">
+        <input type="text" name="codigo" placeholder="000000" maxlength="6" required class="w-full bg-slate-950 border border-slate-700 rounded p-3 text-lg font-mono tracking-widest text-center text-white focus:outline-none focus:border-amber-500">
+        <button type="submit" class="w-full bg-amber-500 text-slate-950 font-bold p-2 rounded text-sm transition hover:bg-amber-600 cursor-pointer">Verificar Conta</button>
+    </form>
+</div>
+{% endblock %}

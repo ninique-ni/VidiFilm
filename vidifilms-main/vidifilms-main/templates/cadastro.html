@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-2xl">
+    <h2 class="text-xl font-bold text-center text-amber-400 mb-6">Criar Conta no VidiFilms</h2>
+    <form method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" name="nome_completo" placeholder="Nome Completo" required class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm text-white">
+        <input type="text" name="username" placeholder="Nome de Usuário (Ex: jorge22)" required class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm text-white">
+        <input type="email" name="email" placeholder="E-mail Real" required class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm text-white">
+        <input type="password" name="password" placeholder="Crie uma Senha" required class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm text-white">
+        
+        <div>
+            <label class="block text-xs text-slate-400 mb-1">Gênero:</label>
+            <select name="genero" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm text-white">
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Outro">Outro/Não Informar</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs text-slate-400 mb-1">Data de Nascimento:</label>
+            <input type="date" name="data_nascimento" required class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm text-white">
+        </div>
+
+        <div class="md:col-span-2 border-t border-slate-800 pt-3">
+            <label class="block text-xs text-slate-400 mb-1">Foto de Perfil:</label>
+            <input type="file" name="foto_perfil" id="input-foto-perfil" accept="image/*" class="w-full text-xs text-slate-400 file:bg-slate-800 file:text-white file:border-0 file:p-2 file:rounded cursor-pointer">
+        </div>
+
+        <div id="perfil-preview-container" class="hidden md:col-span-2 text-center">
+            <img id="img-perfil-preview" src="" class="w-20 h-20 object-cover mx-auto rounded-full border-2 border-amber-500 shadow-md">
+        </div>
+
+        <button type="submit" class="md:col-span-2 bg-amber-500 text-slate-950 font-bold p-2.5 rounded text-sm transition hover:bg-amber-600 mt-2 cursor-pointer">Concluir e Enviar E-mail</button>
+    </form>
+</div>
+{% endblock %}

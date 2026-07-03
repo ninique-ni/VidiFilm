@@ -1,0 +1,30 @@
+body {
+    background-color: rgb(228, 225, 227);
+    padding: 20px;
+}
+
+h2 {
+    color: rgb(252, 245, 249);
+    text-align: center;
+}
+
+input, select {
+    width: 100%;
+}
+
+button, #link, .link {
+	width: 100%;
+}
+
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.mensagem-alerta {
+    transition: opacity 0.5s ease;
+}
